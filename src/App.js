@@ -1,24 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import Dashboard from "./component/Dashboard";
+import Upload from "./component/Upload";
 
 function App() {
+  const [robotData, setRobotData] = useState([]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <nav className="bg-blue-600 text-white p-4 flex gap-4">
+        <Link to="/">Dashboard</Link>
+        <Link to="/upload">Upload CSV</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<Dashboard data={robotData} />} />
+        <Route path="/upload" element={<Upload onUpload={setRobotData} />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
